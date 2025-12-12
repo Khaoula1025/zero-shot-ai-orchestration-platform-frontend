@@ -71,7 +71,7 @@ export default function AnalyzePage() {
 
     useEffect(() => {
     async function verifyToken() {
-      const res = await fetch("api/verifyToken", {
+      const res = await fetch("/api/auth/verifyToken", {
         method: "GET",
         headers: {
           "Content-Type": "application/json",
@@ -80,7 +80,7 @@ export default function AnalyzePage() {
       });
       const data = await res.json();
       if (data.message !== "sucess") {
-        router.push("/login");
+        router.push("/Login");
       }
     }
     verifyToken();
